@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Sparkle } from 'lucide-vue-next'
 import { useRoute, RouterLink } from 'vue-router'
 import rawCatalog from '@/generated/catalog.json'
 import type { CatalogItem } from '@/shared/types/content'
@@ -7,6 +6,7 @@ import { monthPath } from '@/shared/utils/format'
 
 const catalog = rawCatalog as CatalogItem[]
 const route = useRoute()
+const logoUrl = `${import.meta.env.BASE_URL}logo.svg`
 const latestPath = monthPath(catalog[0].month)
 
 function navClass(active: boolean): string {
@@ -34,7 +34,7 @@ function navClass(active: boolean): string {
         class="inline-flex items-center gap-1.5 whitespace-nowrap text-paper no-underline sm:gap-3"
         aria-label="星象手記首頁"
       >
-        <Sparkle class="h-5 w-5 text-[#dbb877] sm:h-7 sm:w-7" :stroke-width="1.4" aria-hidden="true" />
+        <img :src="logoUrl" alt="" aria-hidden="true" width="32" height="32" class="h-7 w-7 sm:h-9 sm:w-9" />
         <strong class="text-[1.25rem] font-bold leading-[1.1] tracking-[0.08em] font-serif sm:text-[1.72rem] sm:tracking-[0.13em]">
           星象手記
         </strong>
