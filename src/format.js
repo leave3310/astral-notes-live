@@ -15,3 +15,8 @@ export function duration(seconds) {
 export function watchUrl(id, start = 0) {
   return 'https://www.youtube.com/watch?v=' + id + '&t=' + start + 's'
 }
+
+export function monthName(month) {
+  const [year, number] = month.split('-')
+  return year + ' 年 ' + Number(number) + ' 月'
+}
