@@ -7,7 +7,7 @@ import '@/styles/base.css'
 
 export const createApp = ViteSSG(
   App,
-  { routes, scrollBehavior },
+  { base: import.meta.env.BASE_URL, routes, scrollBehavior },
   ({ router }) => {
     attachRouteDataLoaders(router)
   },
