@@ -11,6 +11,7 @@
     "dev": "vite",
     "prebuild": "npm run prepare:content",
     "build": "vite-ssg build",
+    "postbuild": "node scripts/generate-sitemap.mjs",
     "preview": "vite preview",
     "pretypecheck": "npm run prepare:content",
     "typecheck": "vue-tsc --noEmit",
