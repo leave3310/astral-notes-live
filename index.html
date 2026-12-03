@@ -6,6 +6,25 @@
     <meta name="theme-color" content="#161a30">
     <link rel="icon" type="image/webp" href="/orbit.webp">
     <title>星象手記</title>
+    <script>
+      (() => {
+        const measurementId = '%VITE_GA_MEASUREMENT_ID%'
+        if (location.protocol !== 'https:' || location.hostname !== 'zodi.page' || !/^G-[A-Z0-9]+$/.test(measurementId)) return
+
+        window.dataLayer = window.dataLayer || []
+        window.gtag = function () { window.dataLayer.push(arguments) }
+        window.gtag('js', new Date())
+        window.gtag('config', measurementId, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        })
+
+        const tag = document.createElement('script')
+        tag.async = true
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId)
+        document.head.appendChild(tag)
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>
