@@ -37,6 +37,16 @@ PAGES_BASE_PATH=/astral-notes-live/ npm run build
 PAGES_BASE_PATH=/astral-notes-live/ npm run preview
 ```
 
+## 程式碼檢查
+
+```sh
+npm run lint       # Oxlint 檢查 JS、TS 與 Vue SFC 的 script
+npm run lint:fix   # 執行 Oxlint 自動修正
+npm run check      # 型別、lint 與靜態建置
+```
+
+Oxlint 是唯一的 linter，使用內建 TypeScript 與 Vue plugins；Vue template 仍由 vue-tsc 與 Vite 進行型別及編譯驗證，但不再執行原有 ESLint template lint 或 UnoCSS class 排序檢查。元件請繼續使用 UnoCSS utility classes 或 `uno.config.ts` shortcuts，避免在 SFC 中新增 `<style>`；此規範目前由 code review 確認，不再由 linter 強制。
+
 ## GitHub Pages 部署
 
 首次使用時，在 GitHub 儲存庫的 **Settings → Pages → Build and deployment** 將 **Source** 設為 **GitHub Actions**。GitHub Pages 會依網站的可見性設定提供建置後的頁面；這個公開儲存庫的 Pages 網站可公開瀏覽。
