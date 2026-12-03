@@ -1,16 +1,16 @@
-## Summary
+## 異動摘要
 
-<!-- Briefly explain what changed and why. Prefer the smallest useful visual: a diff sketch, file/component tree, pseudocode, or Mermaid diagram. Plain text is fine for a trivial change. -->
+<!-- 使用繁體中文簡述修改內容及原因。可搭配流程圖、差異、檔案樹或程式碼。 -->
 
-## Evidence
+## 驗證證據
 
-- **Before:**
-  <!-- Previous behavior, screenshot, output, or failing check; use N/A with a reason when appropriate. -->
-- **After:**
-  <!-- New behavior, screenshot, output, or actual check results. Explicitly identify anything not verified. -->
+- **修改前：**
+  <!-- 說明原本行為、截圖或檢查結果；不適用時請說明原因。 -->
+- **修改後：**
+  <!-- 說明實際驗證結果，並列出尚未驗證的項目。 -->
 
-## Merge Danger
+## 合併風險
 
-**Door:** <!-- one-way or two-way; explain rollback constraints when relevant -->
+**可逆性：** <!-- 先填 one-way 或 two-way，再用繁體中文說明復原方式或限制。 -->
 
-**Blast Radius:** <!-- Short scope, e.g. UI, content, routing, build, deployment, analytics, or local storage. Explain potential regressions when relevant. -->
+**影響範圍：** <!-- 用繁體中文說明受影響的功能及可能的回歸風險。 -->
