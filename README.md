@@ -47,6 +47,19 @@ npm run check      # 型別、lint 與靜態建置
 
 Oxlint 是唯一的 linter，使用內建 TypeScript 與 Vue plugins；Vue template 仍由 vue-tsc 與 Vite 進行型別及編譯驗證，但不再執行原有 ESLint template lint 或 UnoCSS class 排序檢查。元件請繼續使用 UnoCSS utility classes 或 `uno.config.ts` shortcuts，避免在 SFC 中新增 `<style>`；此規範目前由 code review 確認，不再由 linter 強制。
 
+## 本機發布 PR
+
+PR 內容採用 [Matt Pocock 的 PR 格式](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr)：異動摘要、驗證證據（修改前／修改後）、合併風險（可逆性／影響範圍）。唯一模板為 `.github/pull_request_template.md`。安裝 GitHub CLI（`gh`）並完成 `gh auth login` 後，在已推送的 feature branch 執行：
+
+```sh
+npm run --silent pr -- --template > /tmp/astral-pr.md
+# 編輯 /tmp/astral-pr.md，填入實際異動、驗證證據及風險
+npm run pr -- --check --title "feat: 新增功能" --body-file /tmp/astral-pr.md
+npm run pr -- --title "feat: 新增功能" --body-file /tmp/astral-pr.md
+```
+
+`--check` 只驗證，不發布；加上 `--draft` 可發布 Draft PR。PR 標題及各欄位一律使用臺灣繁體中文，英文類型前綴、技術名詞、程式碼及指令可保留。腳本會檢查中文是否存在及部分常見簡體字；這是啟發式檢查，無法完整辨識繁簡或保證語言品質。發布指令本身也會驗證格式及語言，欄位不完整或語言檢查不通過時以非零狀態結束，不呼叫 GitHub CLI。這是本機發布流程，不增加 CI 檢查或分支保護。直接使用 GitHub UI、API 或原生 `gh pr create` 仍能繞過本機腳本，因此專案貢獻者與 Agent 應統一使用此入口。
+
 ## GitHub Pages 部署
 
 首次使用時，在 GitHub 儲存庫的 **Settings → Pages → Build and deployment** 將 **Source** 設為 **GitHub Actions**。GitHub Pages 會依網站的可見性設定提供建置後的頁面；這個公開儲存庫的 Pages 網站可公開瀏覽。
