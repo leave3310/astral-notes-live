@@ -40,12 +40,12 @@ PAGES_BASE_PATH=/astral-notes-live/ npm run preview
 ## 程式碼檢查
 
 ```sh
-npm run lint       # Oxlint 檢查 JS / TS，再執行 Vue / UnoCSS 補充檢查
-npm run lint:fix   # 依序執行兩套工具的自動修正
+npm run lint       # Oxlint 檢查 JS、TS 與 Vue SFC 的 script
+npm run lint:fix   # 執行 Oxlint 自動修正
 npm run check      # 型別、lint 與靜態建置
 ```
 
-Oxlint 是 JS / TS 的主要 linter。Vue SFC 暫由 ESLint 檢查（包含 template 與 script），並保留 UnoCSS 規則及禁止元件內 `<style>` 的限制；TS 檔案只由 ESLint 補充 UnoCSS 規則。待 Oxlint 支援完整 Vue template 與 UnoCSS 規則後，再移除 ESLint 相容層。
+Oxlint 是唯一的 linter，使用內建 TypeScript 與 Vue plugins；Vue template 仍由 vue-tsc 與 Vite 進行型別及編譯驗證，但不再執行原有 ESLint template lint 或 UnoCSS class 排序檢查。元件請繼續使用 UnoCSS utility classes 或 `uno.config.ts` shortcuts，避免在 SFC 中新增 `<style>`；此規範目前由 code review 確認，不再由 linter 強制。
 
 ## GitHub Pages 部署
 
