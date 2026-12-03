@@ -1,0 +1,45 @@
+:root {
+  --ep-body-size: 1.03125rem;
+  font-synthesis: none;
+}
+
+[data-font-size='sm'] {
+  --ep-body-size: 0.9375rem;
+}
+
+[data-font-size='md'] {
+  --ep-body-size: 1.03125rem;
+}
+
+[data-font-size='lg'] {
+  --ep-body-size: 1.15625rem;
+}
+
+body {
+  margin: 0;
+  background-color: #faf7f0;
+  color: #222736;
+  font-family: "Songti TC", "Noto Serif TC", "Source Han Serif TC", "PMingLiU", Georgia, serif;
+}
+
+a, button, summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #927038;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #e8d8b6;
+  color: #17192b;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgba(17, 18, 30, 0.56);
+}
