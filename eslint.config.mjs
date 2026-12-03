@@ -8,8 +8,13 @@ export default [
   {
     ignores: ['dist/**', 'node_modules/**', 'src/generated/**', '.vite-ssg-temp/**'],
   },
-  js.configs.recommended,
-  ...tseslint.configs.recommended,
+  // Vue SFCs still require ESLint's template-aware parser and rules.
+  { ...js.configs.recommended, files: ['**/*.vue'] },
+  ...tseslint.configs.recommended.map(config => ({ ...config, files: ['**/*.vue'] })),
+  {
+    files: ['**/*.ts'],
+    languageOptions: { parser: tseslint.parser },
+  },
   ...pluginVue.configs['flat/recommended'],
   unocss.configs.flat,
   {
@@ -25,7 +30,6 @@ export default [
       },
     },
     rules: {
-      'no-irregular-whitespace': ['error', { skipStrings: true, skipTemplates: true }],
       'vue/multi-word-component-names': 'off',
       'vue/max-attributes-per-line': 'off',
       'vue/singleline-html-element-content-newline': 'off',
@@ -41,12 +45,9 @@ export default [
     },
   },
   {
-    files: ['scripts/**/*.mjs', '*.mjs'],
-    languageOptions: {
-      globals: {
-        ...globals.node,
-        ...globals.es2023,
-      },
+    files: ['**/*.vue'],
+    rules: {
+      'no-irregular-whitespace': ['error', { skipStrings: true, skipTemplates: true }],
     },
   },
 ]

@@ -15,9 +15,10 @@
     "preview": "vite preview",
     "pretypecheck": "npm run prepare:content",
     "typecheck": "vue-tsc --noEmit",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "check": "npm run typecheck && npm run lint && npm run build"
+    "lint": "oxlint . && npm run lint:vue",
+    "lint:fix": "oxlint . --fix && npm run lint:vue -- --fix",
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "lint:vue": "eslint \"**/*.{ts,vue}\""
   },
   "dependencies": {
     "@unhead/vue": "^3.0.0",
@@ -34,6 +35,7 @@
     "eslint": "^9.22.0",
     "eslint-plugin-vue": "^10.0.0",
     "globals": "^16.0.0",
+    "oxlint": "^1.96.0",
     "typescript": "^5.8.0",
     "typescript-eslint": "^8.26.0",
     "unocss": "^66.0.0",

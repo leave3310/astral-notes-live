@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "eslint",
+    "typescript"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "node_modules/**",
+    "src/generated/**",
+    ".vite-ssg-temp/**",
+    "**/*.vue"
+  ],
+  "env": {
+    "browser": true
+  },
+  "overrides": [
+    {
+      "files": [
+        "scripts/**/*.mjs",
+        "*.mjs",
+        "*.config.ts"
+      ],
+      "env": {
+        "node": true,
+        "browser": false
+      }
+    }
+  ],
+  "rules": {
+    "eslint/no-irregular-whitespace": [
+      "error",
+      {
+        "skipStrings": true,
+        "skipTemplates": true
+      }
+    ],
+    "typescript/no-explicit-any": "error"
+  }
+}
