@@ -1,0 +1,14 @@
+[
+  { "slug": "aries", "name": "牡羊座", "element": "火", "glyph": "♈" },
+  { "slug": "taurus", "name": "金牛座", "element": "土", "glyph": "♉" },
+  { "slug": "gemini", "name": "雙子座", "element": "風", "glyph": "♊" },
+  { "slug": "cancer", "name": "巨蟹座", "element": "水", "glyph": "♋" },
+  { "slug": "leo", "name": "獅子座", "element": "火", "glyph": "♌" },
+  { "slug": "virgo", "name": "處女座", "element": "土", "glyph": "♍" },
+  { "slug": "libra", "name": "天秤座", "element": "風", "glyph": "♎" },
+  { "slug": "scorpio", "name": "天蠍座", "element": "水", "glyph": "♏" },
+  { "slug": "sagittarius", "name": "射手座", "element": "火", "glyph": "♐" },
+  { "slug": "capricorn", "name": "摩羯座", "element": "土", "glyph": "♑" },
+  { "slug": "aquarius", "name": "水瓶座", "element": "風", "glyph": "♒" },
+  { "slug": "pisces", "name": "雙魚座", "element": "水", "glyph": "♓" }
+]

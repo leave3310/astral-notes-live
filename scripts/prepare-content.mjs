@@ -1,7 +1,7 @@
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
-import { zodiac } from '../src/zodiac.js'
 
+const zodiac = JSON.parse(await readFile('src/shared/constants/zodiac.data.json', 'utf8'))
 const source = 'content'
 const output = 'src/generated'
 const catalog = []
