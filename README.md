@@ -23,11 +23,24 @@ npm run dev
 
 時間戳可在月運頁的 YouTube 播放器定位；影片不允許嵌入時可用原片連結開啟對應秒數。太陽／上升選擇跨月共用，每則筆記依影片與星座分開儲存在目前瀏覽器。匯出功能會將本期已標記或寫過筆記的星座及原片時間連結整理成 Markdown。
 
-## 建置與部署
+## 建置與本機驗證
 
 ```sh
 npm run build
 npm run preview
 ```
 
-將 `dist/` 部署到私人網域的根目錄。首頁顯示最新一期，月份典藏為 `/archive/`，各月入口為 `/months/YYYY-MM/`，每場影片保有 `/live/直播年月/影片ID/` 的固定網址。星座歷月位於 `/signs/`。私人站的登入與授權由部署平台管理。
+可用 `PAGES_BASE_PATH` 模擬 GitHub Pages 的專案子路徑。建置與預覽時使用相同的路徑：
+
+```sh
+PAGES_BASE_PATH=/astral-notes-live/ npm run build
+PAGES_BASE_PATH=/astral-notes-live/ npm run preview
+```
+
+## GitHub Pages 部署
+
+首次使用時，在 GitHub 儲存庫的 **Settings → Pages → Build and deployment** 將 **Source** 設為 **GitHub Actions**。GitHub Pages 會依網站的可見性設定提供建置後的頁面；這個公開儲存庫的 Pages 網站可公開瀏覽。
+
+PR 會檢查型別、lint 與靜態建置。合併到 `main` 後，GitHub Actions 會讀取 Pages 的實際路徑、建置並發布 `dist/`。也可在 **Actions → GitHub Pages → Run workflow** 選擇 `main` 手動部署。部署完成後，工作流程會顯示網站網址。
+
+首頁顯示最新一期。從網站根目錄可開啟 `archive/` 月份典藏、`months/YYYY-MM/` 月份入口、`live/直播年月/影片ID/` 單場直播及 `signs/` 星座歷月。這些頁面都有獨立的靜態 HTML，可直接開啟或重新整理。
