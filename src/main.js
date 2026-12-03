@@ -2,23 +2,25 @@ import { nextTick } from 'vue'
 import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
 import Episode from './Episode.vue'
+import Home from './Home.vue'
 import Archive from './Archive.vue'
 import SignHistory from './SignHistory.vue'
 import catalog from './generated/catalog.json'
+import { monthPath } from './format.js'
 import { zodiac } from './zodiac.js'
 import 'virtual:uno.css'
 import './style.css'
 
 const editions = import.meta.glob('./generated/episodes/*.json', { import: 'default' })
 const histories = import.meta.glob('./generated/signs/*.json', { import: 'default' })
-function episodeRoute(path, show) {
-  return { path, component: Episode, meta: { show }, props: route => ({ show, edition: route.meta.edition }) }
+function episodeRoute(path, show, component = Episode) {
+  return { path, component, meta: { show }, props: route => ({ show, edition: route.meta.edition }) }
 }
 const months = [...new Set(catalog.map(show => show.month))]
 const routes = [
-  episodeRoute('/', catalog[0]),
+  episodeRoute('/', catalog[0], Home),
   ...['/archive/', '/months/'].map(path => ({ path, component: Archive })),
-  ...months.map(month => episodeRoute('/months/' + month + '/', catalog.find(show => show.month === month))),
+  ...months.map(month => episodeRoute(monthPath(month), catalog.find(show => show.month === month))),
   ...catalog.map(show => episodeRoute(show.path, show)),
   { path: '/signs/', component: SignHistory },
   ...zodiac.map(sign => ({

@@ -20,3 +20,7 @@ export function monthName(month) {
   const [year, number] = month.split('-')
   return year + ' 年 ' + Number(number) + ' 月'
 }
+
+export function monthPath(month) {
+  return '/months/' + month + '/'
+}
