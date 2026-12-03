@@ -47,7 +47,9 @@ PR 會檢查型別、lint 與靜態建置。合併到 `main` 後，GitHub Action
 
 ## Google Analytics 4
 
-- 在 GA4 建立 `https://zodi.page` 的 Web 資料串流，將 Measurement ID（`G-...`）填入 `.env` 的 `VITE_GA_MEASUREMENT_ID`，再重新建置部署。此 ID 是公開的前端識別碼，不是 API secret。
+- 在 GA4 建立 `https://zodi.page` 的 Web 資料串流，取得 Measurement ID（`G-...`）。此 ID 是公開的前端識別碼，不是 API secret。
+- 正式部署：在 GitHub Repository 的 **Settings → Secrets and variables → Actions → Variables** 新增 Repository variable `VITE_GA_MEASUREMENT_ID`。GitHub Actions 會在建置時注入此變數，並檢查生成的 HTML 是否包含設定值。更新變數後需要重新建置及部署（可手動執行 GitHub Pages workflow）。
+- 本機設定：若需要設定環境變數，可將 `.env.example` 複製為 `.env.local`；實際 `.env`、`.env.*` 均不進版控，只有 `.env.example` 是範本。本機及非正式網域不會送出 GA4 事件。
 - 只有 HTTPS 的 `zodi.page` 會啟用 Google tag；空值、本機開發和其他網域不載入追蹤。GA4 使用加強型評估的瀏覽器歷史記錄變更追蹤 SPA 頁面瀏覽，不另外手動發送 `page_view`，避免重複追蹤。
 - 在 GA4 資料串流確認加強型評估的網頁瀏覽及歷史記錄變更設定已啟用。建議關閉表單互動等不需要的自動事件；不要將個人筆記或其他個人資料放入追蹤事件或 URL。程式碼不傳送筆記內容，也不啟用 Google signals 或廣告個人化。
 - 上線後透過 GA4 即時報表或 Tag Assistant 驗證首頁與內部路由的網頁瀏覽事件；正式收集資料前應依實際服務對象設定隱私告知及必要的同意管理。
