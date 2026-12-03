@@ -1,14 +1,14 @@
 # Repository instructions
 
-## Pull request publishing (required)
+## PR 發布規範（必須遵循）
 
-Before creating any pull request, use the local PR publishing script. Do not install or rely on an Agent Skill, create PRs directly with `gh pr create`, or bypass validation through a GitHub API/connector when local execution is available.
+建立任何 PR 前，必須使用本機 PR 發布腳本。不得直接使用 `gh pr create` 或在可執行本機腳本時透過 GitHub API／connector 繞過驗證。不依賴 Agent Skill。
 
-1. Generate the body from the canonical template: `npm run --silent pr -- --template > /tmp/astral-pr.md`.
-2. Fill all sections in Traditional Chinese unless the user requests another language. Use a compact diagram, diff sketch, tree or short explanation for Summary; record actual Before/After evidence and explain any unverified checks; assess Door and Blast Radius.
-3. Run relevant checks (see README), commit the changes, and push the feature branch.
-4. Publish using `npm run pr -- --title "type: description" --body-file /tmp/astral-pr.md`. To validate only, use `npm run pr -- --check --body-file /tmp/astral-pr.md`.
+1. 使用 `npm run --silent pr -- --template > /tmp/astral-pr.md` 取得唯一模板。
+2. PR 標題及所有敘述均須使用臺灣繁體中文，包括異動摘要、修改前後證據、可逆性說明及影響範圍。Conventional Commits 的英文前綴（如 feat、fix）、技術名詞、指令、檔名、程式碼及原始錯誤訊息可保留原文。不得只用英文或簡體中文撰寫。
+3. 執行相關檢查（參考 README），提交並推送 feature branch。不得宣稱未實際執行的測試已通過。
+4. 使用 `npm run pr -- --title "feat: 新增功能" --body-file /tmp/astral-pr.md` 發布。僅驗證時加上 `--check`，標題與內文仍必填。
 
-Do not claim that a test passed unless it actually ran successfully. If local shell or GitHub CLI is unavailable, report that the required publishing script cannot be executed rather than silently bypassing it.
+若無法使用本機 shell 或 GitHub CLI，必須告知無法執行規定的發布流程，不得默默繞過。
 
-The PR format is adapted from [Matt Pocock's PR skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr); the canonical template is `.github/pull_request_template.md`.
+格式源自 [Matt Pocock 的 PR Skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr)，唯一模板位於 `.github/pull_request_template.md`。
