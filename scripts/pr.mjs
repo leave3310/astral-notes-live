@@ -4,21 +4,39 @@ import { parseArgs } from 'node:util'
 
 const templatePath = new URL('../.github/pull_request_template.md', import.meta.url)
 
+// A conservative heuristic, not a complete zh-TW language classifier.
+function requireTraditionalChinese(value, label) {
+  const prose = value
+    .replace(/^[ \t]*(```|~~~)[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*$/gm, '')
+    .replace(/`[^`\n]*`/g, '')
+    .replace(/!?\[[^\]]*\]\([^)]+\)/g, (link) => link.slice(0, link.indexOf(']') + 1))
+    .replace(/https?:\/\/\S+/g, '')
+  if (!/\p{Script=Han}/u.test(prose)) {
+    throw new Error(label + '須包含繁體中文說明。')
+  }
+  const simplified = prose.match(/[这们为与从将过还发现变证测试结实应关开闭处节类样统经认请选项进远运说语话读写码库图标录档页线连网设权义务层须验数传输执调显隐错误导仅无复点击动风险区围产总计载体简汉]/u)
+  if (simplified) throw new Error(label + '含有疑似簡體字「' + simplified[0] + '」，請改用繁體中文。')
+}
+
 function validateBody(raw) {
   const body = raw.replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '').trim()
   const headings = [...body.matchAll(/^##[ \t]+(.+?)[ \t]*$/gm)]
-  const expected = ['Summary', 'Evidence', 'Merge Danger']
+  const expected = ['異動摘要', '驗證證據', '合併風險']
   if (headings.length !== expected.length || headings.some((heading, i) => heading[1] !== expected[i]) || headings[0].index !== 0) {
-    throw new Error('Use exactly these sections in order: Summary, Evidence, Merge Danger.')
+    throw new Error('請依序使用：異動摘要、驗證證據、合併風險。')
   }
   const sections = headings.map((heading, i) => body.slice(heading.index + heading[0].length, headings[i + 1]?.index ?? body.length).trim())
-  if (!sections[0]) throw new Error('Summary must not be empty.')
-  const evidence = sections[1].match(/^-[ \t]+\*\*Before:\*\*([\s\S]*?)^-[ \t]+\*\*After:\*\*([\s\S]*)$/m)
+  requireTraditionalChinese(sections[0], '異動摘要')
+  const evidence = sections[1].match(/^-[ \t]+\*\*修改前：\*\*([\s\S]*?)^-[ \t]+\*\*修改後：\*\*([\s\S]*)$/m)
   if (!evidence || !evidence[1].trim() || !evidence[2].trim()) {
-    throw new Error('Evidence requires non-empty Before and After entries. Explain unavailable evidence explicitly.')
+    throw new Error('驗證證據須填寫修改前及修改後；無法驗證時請說明原因。')
   }
-  const danger = sections[2].match(/^\*\*Door:\*\*[ \t]*(one-way|two-way)\b([\s\S]*?)^\*\*Blast Radius:\*\*([\s\S]*)$/mi)
-  if (!danger || !danger[3].trim()) throw new Error('Merge Danger requires Door (one-way or two-way) and a non-empty Blast Radius.')
+  requireTraditionalChinese(evidence[1], '修改前')
+  requireTraditionalChinese(evidence[2], '修改後')
+  const danger = sections[2].match(/^\*\*可逆性：\*\*[ \t]*(one-way|two-way)\b([\s\S]*?)^\*\*影響範圍：\*\*([\s\S]*)$/mi)
+  if (!danger || !danger[3].trim()) throw new Error('合併風險須填寫可逆性（one-way 或 two-way）與影響範圍。')
+  requireTraditionalChinese(danger[2], '可逆性說明')
+  requireTraditionalChinese(danger[3], '影響範圍')
   return body
 }
 
@@ -45,11 +63,12 @@ function main() {
     throw new Error('Provide --body-file PATH. Generate a starting point with npm run --silent pr -- --template.')
   }
   const body = validateBody(readFileSync(values['body-file'], 'utf8'))
+  if (!values.title?.trim()) throw new Error('請提供 --title。')
+  requireTraditionalChinese(values.title, 'PR 標題')
   if (values.check) {
-    console.log('PR body validation passed.')
+    console.log('PR 標題與內文驗證通過。')
     return
   }
-  if (!values.title?.trim()) throw new Error('Provide a non-empty --title.')
   const branch = spawnSync('git', ['branch', '--show-current'], { encoding: 'utf8' })
   if (branch.error) throw branch.error
   if (branch.status !== 0 || !branch.stdout.trim() || branch.stdout.trim() === 'main') {
