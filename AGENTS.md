@@ -1,5 +1,9 @@
 # Repository instructions
 
+## Commit Message 規範（必須遵循）
+
+安裝依賴後確認 Lefthook 的 Git hooks 已安裝（必要時執行 `npm run hooks:install`）。每次提交前須遵守 Conventional Commits，格式為 `type(scope)!: subject`（scope 與 ! 可省略），允許的 type 及 scope 格式見 README。禁止透過 `--no-verify`、`LEFTHOOK=0` 或其他方式跳過 hook；若無法使用本機 Git，須明確說明無法驗證 hook，不得聲稱已通過。
+
 ## PR 發布規範（必須遵循）
 
 建立任何 PR 前，必須使用本機 PR 發布腳本。不得直接使用 `gh pr create` 或在可執行本機腳本時透過 GitHub API／connector 繞過驗證。不依賴 Agent Skill。
