@@ -60,7 +60,7 @@ function main() {
     return
   }
   if (!values['body-file']) {
-    throw new Error('Provide --body-file PATH. Generate a starting point with npm run --silent pr -- --template.')
+    throw new Error('Provide --body-file PATH. Generate a starting point with pnpm --silent run pr --template.')
   }
   const body = validateBody(readFileSync(values['body-file'], 'utf8'))
   if (!values.title?.trim()) throw new Error('請提供 --title。')
