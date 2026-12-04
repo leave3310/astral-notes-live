@@ -7,17 +7,13 @@
   },
   "scripts": {
     "prepare:content": "node scripts/prepare-content.mjs",
-    "predev": "npm run prepare:content",
-    "dev": "vite",
-    "prebuild": "npm run prepare:content",
-    "build": "vite-ssg build",
-    "postbuild": "node scripts/generate-sitemap.mjs",
+    "dev": "pnpm run prepare:content && vite",
+    "build": "pnpm run prepare:content && vite-ssg build && node scripts/generate-sitemap.mjs",
     "preview": "vite preview",
-    "pretypecheck": "npm run prepare:content",
-    "typecheck": "vue-tsc --noEmit",
+    "typecheck": "pnpm run prepare:content && vue-tsc --noEmit",
     "lint": "oxlint .",
     "lint:fix": "oxlint . --fix",
-    "check": "npm run typecheck && npm run lint && npm run build",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run build",
     "pr": "node scripts/pr.mjs",
     "hooks:install": "lefthook install"
   },
@@ -38,5 +34,6 @@
     "vite": "^7.3.0",
     "vite-ssg": "^29.0.0",
     "vue-tsc": "^2.2.8"
-  }
+  },
+  "packageManager": "pnpm@10.34.9"
 }

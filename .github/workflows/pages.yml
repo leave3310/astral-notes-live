@@ -26,11 +26,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '24'
-          cache: npm
+          cache: pnpm
 
       - name: Configure GitHub Pages
         if: github.ref == 'refs/heads/main'
@@ -38,14 +41,14 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Check and build site
         env:
           PAGES_BASE_PATH: ${{ github.event_name == 'pull_request' && format('/{0}/', github.event.repository.name) || steps.pages.outputs.base_path }}
           VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
         run: |
-          npm run check
+          pnpm run check
           if [[ -n "$VITE_GA_MEASUREMENT_ID" ]]; then
             if [[ ! "$VITE_GA_MEASUREMENT_ID" =~ ^G-[A-Z0-9]+$ ]]; then
               echo 'Invalid GA4 Measurement ID format' >&2
