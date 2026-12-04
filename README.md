@@ -47,6 +47,30 @@ npm run check      # 型別、lint 與靜態建置
 
 Oxlint 是唯一的 linter，使用內建 TypeScript 與 Vue plugins；Vue template 仍由 vue-tsc 與 Vite 進行型別及編譯驗證，但不再執行原有 ESLint template lint 或 UnoCSS class 排序檢查。元件請繼續使用 UnoCSS utility classes 或 `uno.config.ts` shortcuts，避免在 SFC 中新增 `<style>`；此規範目前由 code review 確認，不再由 linter 強制。
 
+## Commit Message 規範
+
+本專案透過 Lefthook 的 `commit-msg` hook 在本機檢查 Conventional Commits，不新增 CI gate。執行 `npm ci` 安裝依賴時，Lefthook 的 postinstall 會嘗試自動安裝 Git hooks；若未安裝成功，請執行 `npm run hooks:install`。若 Git 已設定 `core.hooksPath` 或已有其他 hook，先確認設定及既有 hook，不要直接強制覆蓋。
+
+格式為 `type(scope)!: subject`，scope 與 breaking-change 標記 `!` 可省略。允許的 type 為 feat、fix、docs、style、refactor、perf、test、build、ci、chore、revert；scope 使用小寫英數、點、底線、連字號或斜線。提交主旨及選填內文以臺灣繁體中文為主，英文 type、scope、技術名詞、檔名、指令、原始錯誤訊息及標準 footer（如 `BREAKING CHANGE:`）可保留原文。Hook 只檢查首行的格式、中文是否存在及部分常見簡體字，拒絕全英文主旨或含常見簡體字的主旨；此語言檢查屬啟發式，無法百分之百辨識繁簡或判定語言比例。後續多行內文與 footer 可正常使用，其語言規範由作者與 Agent 遵守。PR 標題及內文亦須遵循繁體中文規範。預設的 Merge、Revert、fixup!、squash! 等未符合此格式的訊息也會被拒絕，請改成符合規範的訊息。
+
+本機驗收（請先確認工作樹與暫存區乾淨，在測試分支執行，不要推送測試提交）：
+
+```sh
+npm ci
+npm run hooks:install
+git switch -c test/commit-hook
+git commit --allow-empty -m "update readme" # 預期失敗，不產生 commit
+git commit --allow-empty -m "docs: update README" # 預期失敗：全英文主旨
+git commit --allow-empty -m "fix: 修复路由错误" # 預期失敗：常見簡體字
+git commit --allow-empty -m "chore: 驗證 commit hook" # 預期成功
+git commit --allow-empty -m "fix(router): 修正 Vue Router 路由" # 預期成功
+git commit --allow-empty -m "feat(router)!: 調整路由" -m "BREAKING CHANGE: 路由結構已更新" # 預期成功
+git switch -
+git branch -D test/commit-hook
+```
+
+以上最後兩行只用於清除這次專用測試分支。不得使用 `--no-verify`、`LEFTHOOK=0` 或其他方式繞過本機驗證。注意 Git hooks 無法攔截 GitHub 網頁或 API 直接建立的 commit。
+
 ## 本機發布 PR
 
 PR 內容採用 [Matt Pocock 的 PR 格式](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr)：異動摘要、驗證證據（修改前／修改後）、合併風險（可逆性／影響範圍）。唯一模板為 `.github/pull_request_template.md`。安裝 GitHub CLI（`gh`）並完成 `gh auth login` 後，在已推送的 feature branch 執行：
