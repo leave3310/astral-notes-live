@@ -51,7 +51,7 @@ Oxlint 是唯一的 linter，使用內建 TypeScript 與 Vue plugins；Vue templ
 
 本專案透過 Lefthook 的 `commit-msg` hook 在本機檢查 Conventional Commits，不新增 CI gate。執行 `npm ci` 安裝依賴時，Lefthook 的 postinstall 會嘗試自動安裝 Git hooks；若未安裝成功，請執行 `npm run hooks:install`。若 Git 已設定 `core.hooksPath` 或已有其他 hook，先確認設定及既有 hook，不要直接強制覆蓋。
 
-格式為 `type(scope)!: subject`，scope 與 breaking-change 標記 `!` 可省略。允許的 type 為 feat、fix、docs、style、refactor、perf、test、build、ci、chore、revert；scope 使用小寫英數、點、底線、連字號或斜線。只檢查首行，允許後續多行內文與 footer。Commit subject 可使用中文或英文；PR 標題及內文仍須遵循繁體中文規範。預設的 Merge、Revert、fixup!、squash! 等未符合此格式的訊息也會被拒絕，請改成符合規範的訊息。
+格式為 `type(scope)!: subject`，scope 與 breaking-change 標記 `!` 可省略。允許的 type 為 feat、fix、docs、style、refactor、perf、test、build、ci、chore、revert；scope 使用小寫英數、點、底線、連字號或斜線。提交主旨及選填內文以臺灣繁體中文為主，英文 type、scope、技術名詞、檔名、指令、原始錯誤訊息及標準 footer（如 `BREAKING CHANGE:`）可保留原文。Hook 只檢查首行的格式、中文是否存在及部分常見簡體字，拒絕全英文主旨或含常見簡體字的主旨；此語言檢查屬啟發式，無法百分之百辨識繁簡或判定語言比例。後續多行內文與 footer 可正常使用，其語言規範由作者與 Agent 遵守。PR 標題及內文亦須遵循繁體中文規範。預設的 Merge、Revert、fixup!、squash! 等未符合此格式的訊息也會被拒絕，請改成符合規範的訊息。
 
 本機驗收（請先確認工作樹與暫存區乾淨，在測試分支執行，不要推送測試提交）：
 
@@ -60,7 +60,10 @@ npm ci
 npm run hooks:install
 git switch -c test/commit-hook
 git commit --allow-empty -m "update readme" # 預期失敗，不產生 commit
+git commit --allow-empty -m "docs: update README" # 預期失敗：全英文主旨
+git commit --allow-empty -m "fix: 修复路由错误" # 預期失敗：常見簡體字
 git commit --allow-empty -m "chore: 驗證 commit hook" # 預期成功
+git commit --allow-empty -m "fix(router): 修正 Vue Router 路由" # 預期成功
 git commit --allow-empty -m "feat(router)!: 調整路由" -m "BREAKING CHANGE: 路由結構已更新" # 預期成功
 git switch -
 git branch -D test/commit-hook
