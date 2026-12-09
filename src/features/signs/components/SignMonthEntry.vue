@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { ArrowUpRight, CalendarDays, Clock3 } from 'lucide-vue-next'
 import type { CatalogItem, SignSummary, ZodiacMeta } from '@/shared/types/content'
 import TimeLink from '@/shared/ui/TimeLink.vue'
+import { canonicalShowPath } from '@/shared/utils/canonical'
 import { clock, duration, formatDate, monthName } from '@/shared/utils/format'
 
 const props = defineProps<{
@@ -18,7 +19,7 @@ const hasSingleHighlight = computed(
 )
 
 function playerRoute(start: number) {
-  return { path: props.show.path, query: { t: start }, hash: '#player' }
+  return { path: canonicalShowPath(props.show), query: { t: start }, hash: '#player' }
 }
 </script>
 
@@ -41,7 +42,7 @@ function playerRoute(start: number) {
       </div>
 
       <RouterLink
-        :to="show.path + '#' + activeSign.slug"
+        :to="canonicalShowPath(show) + '#' + activeSign.slug"
         class="inline-flex items-center gap-1 border border-gold rounded-[3px] border-solid px-2.5 py-1 text-[0.84rem] text-gold-text font-medium no-underline transition-colors lg:mt-1.5 hover:bg-paper-hover hover:text-gold-hover"
       >
         <span>回到該月完整星座卡</span>

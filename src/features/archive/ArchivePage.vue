@@ -6,6 +6,7 @@ import { ArrowUpRight, CalendarDays, Clock3 } from 'lucide-vue-next'
 import rawCatalog from '@/generated/catalog.json'
 import type { CatalogItem } from '@/shared/types/content'
 import PageHero from '@/shared/ui/PageHero.vue'
+import { canonicalShowPath } from '@/shared/utils/canonical'
 import { duration, formatDate, monthName } from '@/shared/utils/format'
 
 interface MonthGroup {
@@ -155,7 +156,7 @@ const yearGroups = computed<YearGroup[]>(() => {
                     :class="idx > 0 ? 'mt-5 border-t border-solid border-line-soft pt-5' : ''"
                   >
                     <RouterLink
-                      :to="show.path"
+                      :to="canonicalShowPath(show)"
                       class="group block rounded-[3px] px-3.5 py-3 text-inherit no-underline transition-colors -mx-3.5 -my-3 hover:bg-paper-soft"
                     >
                       <div class="flex items-start justify-between gap-3">

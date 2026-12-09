@@ -9,6 +9,7 @@ import type { CatalogItem, EpisodeEdition } from '@/shared/types/content'
 import PageHero from '@/shared/ui/PageHero.vue'
 import SectionHeading from '@/shared/ui/SectionHeading.vue'
 import ZodiacGrid from '@/shared/ui/ZodiacGrid.vue'
+import { canonicalShowPath } from '@/shared/utils/canonical'
 import { duration, formatDate, monthName, monthPath } from '@/shared/utils/format'
 
 const props = defineProps<{
@@ -115,7 +116,7 @@ useHead({
       <ul class="m-0 list-none border-t border-line border-solid p-0">
         <li v-for="item in recentShows" :key="item.id">
           <RouterLink
-            :to="item.path"
+            :to="canonicalShowPath(item)"
             class="group grid grid-cols-[1fr_auto] items-baseline gap-x-2.5 gap-y-1.5 border-b border-line border-solid px-0.5 py-3 text-ink no-underline md:grid-cols-[minmax(7.75rem,0.25fr)_1fr_auto] md:gap-x-6"
           >
             <time :datetime="item.month" class="text-[0.87rem] text-gold-text font-semibold leading-[1.5] font-sans tabular-nums">

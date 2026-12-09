@@ -3,19 +3,15 @@ import { RouterView, useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import type { CatalogItem } from '@/shared/types/content'
-import rawCatalog from '@/generated/catalog.json'
-import { monthPath } from '@/shared/utils/format'
+import { canonicalShowPath } from '@/shared/utils/canonical'
 
 const route = useRoute()
-const catalog = rawCatalog as CatalogItem[]
 const origin = 'https://zodi.page'
 
 function canonicalPath(): string {
   if (route.path === '/months/') return '/archive/'
   const show = route.meta.show
-  if (show && route.path === show.path && catalog.find(item => item.month === show.month)?.id === show.id) {
-    return monthPath(show.month)
-  }
+  if (show && route.path === show.path) return canonicalShowPath(show)
   return route.path
 }
 
